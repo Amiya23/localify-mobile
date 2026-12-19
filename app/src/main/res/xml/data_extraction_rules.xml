@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Localify data extraction rules (API 31+ path; see backup_rules.xml for API < 31).
+
+   Mirrors backup_rules.xml: back up user-created state (playlists, favorites,
+   history, chosen music folder). The artwork cache is regenerable and is
+   excluded from auto-backup by default, so it is not listed here.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="file" path="datastore/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="file" path="datastore/" />
+    </device-transfer>
+</data-extraction-rules>

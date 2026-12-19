@@ -1,0 +1,5 @@
+# Local configuration — NOT committed (see .gitignore)
+# Copy this file to local.properties and fill in your values.
+# local.properties is ignored by git.
+
+sdk.dir=C\:\\Users\\D\\AppData\\Local\\Android\\Sdk

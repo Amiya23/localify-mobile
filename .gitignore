@@ -1,0 +1,28 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Build outputs at any level (the template's "/build" only covers the root module).
+build/
+# Never commit signing material or packaged artifacts.
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# IDE / tool state
+.idea/
+.kotlin/
+.commandcode/

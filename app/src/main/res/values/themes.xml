@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      Window theme only. Every pixel the user sees after the first frame is drawn by
+      Compose (LocalifyTheme); this theme exists for the window and the Android 12+
+      system splash screen.
+
+      It deliberately does NOT inherit from Theme.MaterialComponents.DayNight.DarkActionBar:
+      that template pulled in a purple/teal palette and a light window background, which
+      is what used to flash white on every cold start in light mode before the dark
+      Compose UI appeared. Localify is dark-only (DESIGN.md §2), so both the window
+      background and the system bars are the app background colour in every mode.
+    -->
+    <style name="Theme.Localify" parent="android:Theme.Material.NoActionBar">
+        <!-- Must equal LocalifyColors.BackgroundPrimary (#0B0B0B). -->
+        <item name="android:windowBackground">@color/localify_window_background</item>
+        <item name="android:colorBackground">@color/localify_window_background</item>
+
+        <!-- Android 12+ splash: same colour as the app, no icon-backed white plate. -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/localify_window_background</item>
+
+        <!-- Bars are painted by the app content (edge-to-edge on Android 15+), so the
+             window only needs to not draw its own contrast scrim. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- White status/navigation icons: the UI is dark in both system modes. -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

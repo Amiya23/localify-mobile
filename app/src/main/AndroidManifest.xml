@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- Held only while audio is actually playing, so playback survives screen-off
+         and aggressive OEM doze (Xiaomi/Samsung) instead of stalling mid-track. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Android 8-12 (API 26-32): audio lives behind READ_EXTERNAL_STORAGE.
+         Without this the MediaStore scan throws SecurityException and device
+         music never appears. maxSdkVersion stops it being requested on 13+. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:name=".LocalifyApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Localify">
+
+        <!-- exported="false": the session is driven in-process through PlayerHolder and the
+             notification, so no third-party app needs to bind. Exporting it let any installed
+             app bind and control or read playback without any permission. Set this back to
+             true only when adding Android Auto / Wear OS support. -->
+        <service
+            android:name=".player.LocalifyPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Localify">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

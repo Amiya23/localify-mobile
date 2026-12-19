@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#130000</color>
+    <!-- Window/splash background; mirrors LocalifyColors.BackgroundPrimary in Compose. -->
+    <color name="localify_window_background">#FF0B0B0B</color>
+</resources>

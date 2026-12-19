@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Localify backup rules (API < 31 path; see data_extraction_rules.xml for API 31+).
+
+   Localify is local-only, but some of its state is user-created and NOT
+   regenerable by re-scanning the device:
+     - playlists and favorites (user choices)
+     - the chosen music folder (user setting)
+
+   The derived library index and the artwork cache are regenerable. Cache
+   directories are never included in auto-backup, so no exclusion is needed
+   for them here.
+-->
+<full-backup-content>
+    <!-- User-created state: playlists, favorites, playback history -->
+    <include domain="database" path="." />
+    <!-- DataStore: chosen music folder (files/datastore/music_folder.preferences_pb) -->
+    <include domain="file" path="datastore/" />
+</full-backup-content>
