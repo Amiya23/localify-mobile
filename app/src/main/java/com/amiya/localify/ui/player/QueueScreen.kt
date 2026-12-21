@@ -1,5 +1,12 @@
 package com.amiya.localify.ui.player
 
+import kotlinx.coroutines.launch
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -104,7 +111,27 @@ fun QueueScreen(
         }
     }
 
-    Column(modifier = modifier.fillMaxSize().background(LocalifyColors.BackgroundPrimary)) {
+    // Removing a row is one tap from the overflow menu, so it gets an Undo window.
+    val snackbarHostState = remember { SnackbarHostState() }
+    val snackbarScope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val undoLabel = stringResource(R.string.undo)
+    fun removeWithUndo(index: Int) {
+        val removed = queue.getOrNull(index) ?: return
+        vm.removeFromQueue(index)
+        snackbarScope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                message = context.getString(R.string.queue_removed, removed.title),
+                actionLabel = undoLabel,
+                duration = SnackbarDuration.Long
+            )
+            if (result == SnackbarResult.ActionPerformed) vm.insertIntoQueue(index, removed)
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().background(LocalifyColors.BackgroundPrimary)) {
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Column {
                 Text(stringResource(R.string.queue), color = LocalifyColors.TextPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold)
@@ -228,7 +255,7 @@ fun QueueScreen(
                             SongRow(
                                 song = song,
                                 onClick = { vm.playAll(queue, index) },
-                                onRemove = { vm.removeFromQueue(index) },
+                                onRemove = { removeWithUndo(index) },
                                 // Queue reordering — moveQueueItem existed but had no UI caller.
                                 onMoveUp = if (index > 0) {
                                     { vm.moveQueueItem(index, index - 1) }
@@ -242,5 +269,7 @@ fun QueueScreen(
                 }
             }
         }
+    }
+    SnackbarHost(hostState = snackbarHostState, modifier = Modifier.align(Alignment.BottomCenter))
     }
 }

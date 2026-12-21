@@ -1,5 +1,8 @@
 package com.amiya.localify
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
 import android.content.ComponentName
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -79,8 +82,21 @@ class MainActivity : ComponentActivity() {
                     if (showMini) maybeRequestNotificationPermission()
                 }
 
+                // Phone in landscape: a bottom bar plus the mini-player took ~70% of the
+                // height. On a short window the tabs move to a side rail instead.
+                val useRail = LocalConfiguration.current.screenHeightDp < COMPACT_HEIGHT_DP
+                Row(modifier = Modifier.fillMaxSize()) {
+                if (useRail && showBottomNav) {
+                    LocalifyBottomNavigation(
+                        navController = navController,
+                        activeTabRoute = activeTabRoute,
+                        currentRoute = currentRoute,
+                        onTabSelected = { activeTabRoute = it },
+                        rail = true
+                    )
+                }
                 Scaffold(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     bottomBar = {
                         androidx.compose.foundation.layout.Column {
                             if (showMini && !isFullScreenPlayer) {
@@ -89,7 +105,7 @@ class MainActivity : ComponentActivity() {
                                     vm = playerVm
                                 )
                             }
-                            if (showBottomNav) {
+                            if (showBottomNav && !useRail) {
                                 LocalifyBottomNavigation(
                                     navController = navController,
                                     activeTabRoute = activeTabRoute,
@@ -119,6 +135,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+                }
             }
         }
     }
@@ -128,6 +145,9 @@ class MainActivity : ComponentActivity() {
     private companion object {
         /** How long the queue-action confirmation stays up. */
         const val QUEUE_NOTICE_MS = 2_200L
+
+        /** Below this window height the tabs render as a side rail (phone in landscape). */
+        const val COMPACT_HEIGHT_DP = 480
     }
 
     private fun maybeRequestNotificationPermission() {

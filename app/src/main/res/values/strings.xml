@@ -19,6 +19,9 @@
     <string name="move_up">Move up</string>
     <string name="move_down">Move down</string>
     <string name="remove">Remove</string>
+    <string name="added_to_playlist">Added to %1$s</string>
+    <string name="already_in_playlist">Already in %1$s</string>
+    <string name="queue_removed">Removed \"%1$s\" from queue</string>
     <string name="undo">Undo</string>
     <string name="song_deleted">Removed from library</string>
     <string name="remove_song_title">Remove from library?</string>
@@ -39,6 +42,11 @@
     <string name="cd_favorite">Favorite</string>
     <string name="cd_unfavorite">Unfavorite</string>
     <string name="cd_repeat">Repeat</string>
+    <string name="repeat_state_off">Off</string>
+    <string name="repeat_state_all">Repeat all</string>
+    <string name="repeat_state_one">Repeat one</string>
+    <string name="sleep_timer_state_on">On</string>
+    <string name="sleep_timer_state_off">Off</string>
     <string name="cd_album">Album</string>
     <string name="cd_artist">Artist</string>
     <string name="cd_error_state">Error state</string>

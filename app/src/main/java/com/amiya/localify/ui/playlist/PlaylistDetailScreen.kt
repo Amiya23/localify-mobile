@@ -1,5 +1,7 @@
 package com.amiya.localify.ui.playlist
 
+import com.amiya.localify.ui.library.RenamePlaylistDialog
+import androidx.compose.material3.AlertDialog
 import android.app.Application
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -98,6 +100,37 @@ fun PlaylistDetailScreen(
     }
     val context = LocalContext.current
     val emptyExportText = stringResource(R.string.playlist_export_empty)
+    var showRename by remember { mutableStateOf(false) }
+    var showDelete by remember { mutableStateOf(false) }
+
+    if (showRename) {
+        playlist?.let { pl ->
+            RenamePlaylistDialog(
+                currentName = pl.name,
+                onDismiss = { showRename = false },
+                onConfirm = { newName -> vm.rename(newName); showRename = false }
+            )
+        }
+    }
+    if (showDelete) {
+        playlist?.let { pl ->
+            AlertDialog(
+                onDismissRequest = { showDelete = false },
+                title = { Text(stringResource(R.string.delete_playlist), color = LocalifyColors.TextPrimary) },
+                text = { Text(stringResource(R.string.delete_playlist_confirm, pl.name), color = LocalifyColors.TextSecondary) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        showDelete = false
+                        vm.delete(onDeleted = onBack)
+                    }) { Text(stringResource(R.string.delete), color = LocalifyColors.Error) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showDelete = false }) { Text(stringResource(R.string.cancel), color = LocalifyColors.TextSecondary) }
+                },
+                containerColor = LocalifyColors.SurfaceElevated
+            )
+        }
+    }
     // Status is transient: an export confirmation should not sit on the screen forever.
     LaunchedEffect(status) {
         if (status != null) {
@@ -166,6 +199,16 @@ fun PlaylistDetailScreen(
                     )
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    // Rename/Delete used to exist only on the Library list row, so a user
+                    // looking at the playlist itself had no way to manage it.
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.rename)) },
+                        onClick = { menu = false; showRename = true }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.delete)) },
+                        onClick = { menu = false; showDelete = true }
+                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.export_playlist)) },
                         onClick = {

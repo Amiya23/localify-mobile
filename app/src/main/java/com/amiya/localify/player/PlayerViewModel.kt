@@ -92,6 +92,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
     fun removeFromQueue(index: Int) { viewModelScope.launch { player.removeFromQueue(index) } }
+    fun insertIntoQueue(index: Int, song: Song) { viewModelScope.launch { player.insertAt(index, song) } }
     fun moveQueueItem(from: Int, to: Int) { viewModelScope.launch { player.moveQueueItem(from, to) } }
     fun clearQueue() { viewModelScope.launch { player.clearQueue() } }
     fun addToQueue(song: Song) { viewModelScope.launch { player.addToQueue(song) } }

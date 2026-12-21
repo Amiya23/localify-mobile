@@ -1,5 +1,7 @@
 package com.amiya.localify.ui.library
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -191,6 +193,7 @@ fun LibraryScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val undoLabel = stringResource(R.string.undo)
     val deletedLabel = stringResource(R.string.song_deleted)
+    val snackbarScope = rememberCoroutineScope()
 
     // Undo window: the snackbar stays up long enough to be noticed and acted on.
     LaunchedEffect(lastDeleted) {
@@ -519,7 +522,13 @@ fun LibraryScreen(
             playlists = playlists,
             onDismiss = { playlistPickerSong = null },
             onPick = { pl ->
-                vm.addSongToPlaylist(pl.id, target)
+                vm.addSongToPlaylist(pl.id, target) { result ->
+                    val message = context.getString(
+                        if (result.added > 0) R.string.added_to_playlist else R.string.already_in_playlist,
+                        pl.name
+                    )
+                    snackbarScope.launch { snackbarHostState.showSnackbar(message) }
+                }
                 playlistPickerSong = null
             }
         )
@@ -748,8 +757,9 @@ private fun NewPlaylistDialog(
     )
 }
 
+/** Also used by the playlist detail screen, so rename behaves the same from both places. */
 @Composable
-private fun RenamePlaylistDialog(currentName: String, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+internal fun RenamePlaylistDialog(currentName: String, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var name by remember { mutableStateOf(currentName) }
     var err by remember { mutableStateOf<String?>(null) }
     AlertDialog(

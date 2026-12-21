@@ -460,6 +460,21 @@ class Media3MusicPlayer(
         persistSession()
     }
 
+    override suspend fun insertAt(index: Int, song: Song) {
+        val list = _queue.value
+        if (list.isEmpty()) {
+            setQueue(listOf(song), 0)
+            return
+        }
+        val at = index.coerceIn(0, list.size)
+        _queue.value = list.toMutableList().also { it.add(at, song) }
+        player().addMediaItem(at, song.toQueueMediaItem())
+        // Inserting before the current item shifts it; re-read the index so the highlight
+        // and the persisted session follow ExoPlayer rather than the old position.
+        syncQueueIndex()
+        persistSession()
+    }
+
     override suspend fun clearQueue() {
         _queue.value = emptyList()
         _currentIndex.value = -1

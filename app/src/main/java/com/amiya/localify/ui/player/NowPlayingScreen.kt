@@ -1,5 +1,9 @@
 package com.amiya.localify.ui.player
 
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -158,7 +162,13 @@ fun NowPlayingScreen(
             }
             Spacer(Modifier.height(20.dp))
             Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 48.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Box(modifier = Modifier.requiredSize(48.dp).clip(CircleShape).clickable { vm.shuffle(!state.shuffleEnabled) }, contentAlignment = Alignment.Center) {
+                // toggleable + Role.Switch: TalkBack announces "on"/"off"; a plain clickable only
+                // said "Shuffle", so a blind user could not tell whether it was enabled.
+                Box(
+                    modifier = Modifier.requiredSize(48.dp).clip(CircleShape)
+                        .toggleable(value = state.shuffleEnabled, role = Role.Switch, onValueChange = { vm.shuffle(it) }),
+                    contentAlignment = Alignment.Center
+                ) {
                     Icon(Icons.Default.Shuffle, contentDescription = stringResource(R.string.shuffle), tint = if (state.shuffleEnabled) LocalifyColors.PrimaryRed else LocalifyColors.TextSecondary, modifier = Modifier.requiredSize(28.dp))
                 }
                 Box(modifier = Modifier.requiredSize(48.dp).clip(CircleShape).clickable { vm.toggleFavorite(current) }, contentAlignment = Alignment.Center) {
@@ -173,12 +183,31 @@ fun NowPlayingScreen(
                         modifier = Modifier.requiredSize(28.dp)
                     )
                 }
-                Box(modifier = Modifier.requiredSize(48.dp).clip(CircleShape).clickable { vm.cycleRepeat() }, contentAlignment = Alignment.Center) {
+                val repeatState = stringResource(
+                    when (state.repeatMode) {
+                        PlaybackState.REPEAT_ONE -> R.string.repeat_state_one
+                        PlaybackState.REPEAT_ALL -> R.string.repeat_state_all
+                        else -> R.string.repeat_state_off
+                    }
+                )
+                Box(
+                    modifier = Modifier.requiredSize(48.dp).clip(CircleShape)
+                        .clickable(role = Role.Button) { vm.cycleRepeat() }
+                        // Three states, so not a switch: announce the current mode explicitly.
+                        .semantics { stateDescription = repeatState },
+                    contentAlignment = Alignment.Center
+                ) {
                     val icon = if (state.repeatMode == PlaybackState.REPEAT_ONE) Icons.Default.RepeatOne else Icons.Default.Repeat
                     val tint = if (state.repeatMode != PlaybackState.REPEAT_OFF) LocalifyColors.PrimaryRed else LocalifyColors.TextSecondary
                     Icon(icon, contentDescription = stringResource(R.string.cd_repeat), tint = tint, modifier = Modifier.requiredSize(28.dp))
                 }
-                Box(modifier = Modifier.requiredSize(48.dp).clip(CircleShape).clickable { showSleepDialog = true }, contentAlignment = Alignment.Center) {
+                val sleepStateText = stringResource(if (sleepState.isActive) R.string.sleep_timer_state_on else R.string.sleep_timer_state_off)
+                Box(
+                    modifier = Modifier.requiredSize(48.dp).clip(CircleShape)
+                        .clickable(role = Role.Button) { showSleepDialog = true }
+                        .semantics { stateDescription = sleepStateText },
+                    contentAlignment = Alignment.Center
+                ) {
                     Icon(
                         Icons.Outlined.Bedtime,
                         contentDescription = stringResource(R.string.sleep_timer),

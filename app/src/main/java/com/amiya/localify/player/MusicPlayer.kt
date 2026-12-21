@@ -48,6 +48,9 @@ interface MusicPlayer {
     suspend fun insertNext(song: Song)
 
     suspend fun removeFromQueue(index: Int)
+
+    /** Put [song] back at [index] (clamped to the queue). Used to undo [removeFromQueue]. */
+    suspend fun insertAt(index: Int, song: Song)
     suspend fun clearQueue()
 
     suspend fun moveQueueItem(fromIndex: Int, toIndex: Int)

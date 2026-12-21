@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.amiya.localify.domain.model.Playlist
 import com.amiya.localify.domain.model.Song
+import com.amiya.localify.importer.FolderPlaylistTombstones
 import com.amiya.localify.importer.PlaylistExport
 import com.amiya.localify.localifyApp
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +40,31 @@ class PlaylistDetailViewModel(
     private val _status = MutableStateFlow<String?>(null)
     val status: StateFlow<String?> = _status
 
+
+    private val tombstones = FolderPlaylistTombstones(application)
+
+    fun rename(newName: String) {
+        viewModelScope.launch {
+            val r = playlistRepo.rename(playlistId, newName)
+            if (r.isFailure) {
+                _error.value = r.exceptionOrNull()?.message
+                    ?: getApplication<Application>().getString(R.string.err_unknown)
+            }
+        }
+    }
+
+    /**
+     * Same rules as deleting from the Library list: a playlist that came from an imported
+     * folder gets a tombstone, so the next rescan of that folder does not bring it back.
+     */
+    fun delete(onDeleted: () -> Unit) {
+        viewModelScope.launch {
+            val folderUri = playlistRepo.getByIdSync(playlistId)?.sourceFolderUri
+            playlistRepo.delete(playlistId)
+            if (folderUri != null) tombstones.dismiss(folderUri)
+            onDeleted()
+        }
+    }
 
     fun removeSong(songId: Long) {
         viewModelScope.launch {

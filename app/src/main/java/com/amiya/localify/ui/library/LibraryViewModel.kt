@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.amiya.localify.domain.model.Playlist
 import com.amiya.localify.domain.model.Song
+import com.amiya.localify.domain.repository.AddSongsResult
 import com.amiya.localify.importer.FolderPlaylistTombstones
 import com.amiya.localify.localifyApp
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -97,9 +98,13 @@ class LibraryViewModel(application: Application) : AndroidViewModel(application)
 
     fun clearLastDeleted() { _lastDeleted.value = null }
 
-    /** Add [song] to the playlist [playlistId] (used by the row "Add to playlist" action). */
-    fun addSongToPlaylist(playlistId: Long, song: Song) {
-        viewModelScope.launch { playlistRepo.addSong(playlistId, song.id) }
+    /**
+     * Add [song] to the playlist [playlistId] (used by the row "Add to playlist" action).
+     * [onResult] lets the screen confirm it: the add used to be silent, and a duplicate was
+     * skipped without a word, so the user could not tell either outcome from a missed tap.
+     */
+    fun addSongToPlaylist(playlistId: Long, song: Song, onResult: (AddSongsResult) -> Unit = {}) {
+        viewModelScope.launch { onResult(playlistRepo.addSong(playlistId, song.id)) }
     }
 
     // --- Playlists CRUD forwarded for Library playlists section ---
