@@ -35,7 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -180,7 +180,7 @@ private fun QuickAccess(
             QuickTile(
                 key = "liked",
                 title = stringResource(R.string.liked_songs),
-                subtitle = pluralStringResource(R.plurals.song_count, favoriteCount, favoriteCount),
+                subtitle = englishPluralStringResource(R.plurals.song_count, favoriteCount, favoriteCount),
                 artworkUri = null,
                 icon = Icons.Default.Favorite,
                 onClick = onNavigateToFavorites

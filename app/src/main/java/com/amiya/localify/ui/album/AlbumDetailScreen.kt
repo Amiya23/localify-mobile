@@ -36,7 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -132,7 +132,7 @@ fun AlbumDetailScreen(
                 )
                 Text(
                     text = stringResource(R.string.summary_separator) +
-                        pluralStringResource(R.plurals.song_count, songs.size, songs.size),
+                        englishPluralStringResource(R.plurals.song_count, songs.size, songs.size),
                     color = LocalifyColors.TextSecondary,
                     fontSize = 15.sp
                 )

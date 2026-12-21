@@ -9,6 +9,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.amiya.localify.LocalifyApplication
+import com.amiya.localify.R
 import com.amiya.localify.domain.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -258,9 +259,17 @@ class Media3MusicPlayer(
         _playbackState.value = _playbackState.value.copy(
             isPlaying = p?.isPlaying == true,
             isBuffering = p?.playbackState == Player.STATE_BUFFERING,
-            error = error.message ?: "Playback error"
+            error = describeError(error)
         )
     }
+
+    private fun describeError(error: androidx.media3.common.PlaybackException): String =
+        when (PlaybackErrorKind.classify(error.errorCode, error.cause)) {
+            PlaybackErrorKind.NO_ACCESS -> context.getString(R.string.playback_err_no_access)
+            PlaybackErrorKind.FILE_MISSING -> context.getString(R.string.playback_err_file_missing)
+            PlaybackErrorKind.UNSUPPORTED -> context.getString(R.string.playback_err_unsupported)
+            PlaybackErrorKind.OTHER -> error.message ?: context.getString(R.string.err_unknown)
+        }
 
     // — MusicPlayer controls —
 

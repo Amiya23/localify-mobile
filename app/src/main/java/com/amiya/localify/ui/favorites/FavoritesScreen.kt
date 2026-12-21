@@ -36,7 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -156,7 +156,7 @@ private fun FavoritesHeader(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = pluralStringResource(R.plurals.song_count, songCount, songCount),
+                        text = englishPluralStringResource(R.plurals.song_count, songCount, songCount),
                         color = Color.White.copy(alpha = 0.8f),
                         fontSize = 14.sp
                     )
@@ -284,7 +284,7 @@ fun LikedSongsCard(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = pluralStringResource(R.plurals.song_count, favoriteCount, favoriteCount),
+                text = englishPluralStringResource(R.plurals.song_count, favoriteCount, favoriteCount),
                 color = Color.White.copy(alpha = 0.8f),
                 fontSize = 12.sp
             )

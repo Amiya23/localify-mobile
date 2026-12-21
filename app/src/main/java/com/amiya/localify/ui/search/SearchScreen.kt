@@ -52,7 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -429,7 +429,7 @@ private fun ArtistResultRow(artist: ArtistSummary, onClick: () -> Unit) {
         Column(modifier = Modifier.weight(1f)) {
             Text(artist.name, color = LocalifyColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                text = pluralStringResource(R.plurals.song_count, artist.songCount, artist.songCount),
+                text = englishPluralStringResource(R.plurals.song_count, artist.songCount, artist.songCount),
                 color = LocalifyColors.TextSecondary,
                 fontSize = 12.sp
             )

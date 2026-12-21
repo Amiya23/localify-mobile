@@ -84,7 +84,7 @@ import com.amiya.localify.ui.artist.ArtistIndexViewModel
 import com.amiya.localify.ui.components.SongRow
 import com.amiya.localify.ui.favorites.LikedSongsCard
 import com.amiya.localify.ui.import.LocalImportViewModel
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.amiya.localify.R
 
@@ -325,8 +325,10 @@ fun LibraryScreen(
                         Spacer(Modifier.height(4.dp))
                         Text(s.error, color = LocalifyColors.TextSecondary, fontSize = 12.sp)
                         if (s.permissionIssue) {
+                            // s.error already says why (perm_required for a denied prompt,
+                            // "Permission denied: …" for a SecurityException); repeating
+                            // perm_required here printed the same sentence twice.
                             Spacer(Modifier.height(6.dp))
-                            Text(stringResource(R.string.perm_required), color = LocalifyColors.TextMuted, fontSize = 11.sp)
                             Text(stringResource(R.string.perm_grant_hint), color = LocalifyColors.TextMuted, fontSize = 11.sp)
                             Spacer(Modifier.height(6.dp))
                             Text(
@@ -438,7 +440,7 @@ fun LibraryScreen(
                                 .padding(horizontal = 12.dp, vertical = 10.dp)
                         )
                         Spacer(Modifier.size(12.dp))
-                        Text(pluralStringResource(R.plurals.song_count, songs.size, songs.size), color = LocalifyColors.TextSecondary, fontSize = 13.sp)
+                        Text(englishPluralStringResource(R.plurals.song_count, songs.size, songs.size), color = LocalifyColors.TextSecondary, fontSize = 13.sp)
                     }
                 }
                 items(songs, key = { it.id }) { song ->
@@ -537,7 +539,8 @@ fun LibraryScreen(
                     }
                 }
             },
-            error = createError
+            error = createError,
+            onNameChange = { createError = null }
         )
     }
 
@@ -703,7 +706,14 @@ private fun PlaylistRow(
 }
 
 @Composable
-private fun NewPlaylistDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit, error: String?) {
+private fun NewPlaylistDialog(
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit,
+    error: String?,
+    // The error is hoisted, so the dialog cannot clear it itself; without this a
+    // "cannot be blank" message stayed on screen after a valid name was typed.
+    onNameChange: () -> Unit
+) {
     var name by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -712,7 +722,7 @@ private fun NewPlaylistDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit
             Column {
                 OutlinedTextField(
                     value = name,
-                    onValueChange = { name = it },
+                    onValueChange = { name = it; onNameChange() },
                     placeholder = { Text(stringResource(R.string.playlist_name), color = LocalifyColors.TextMuted) },
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(

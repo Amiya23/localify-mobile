@@ -2,6 +2,7 @@ package com.amiya.localify.data.repository
 
 import com.amiya.localify.data.local.AlbumSummaryRow
 import com.amiya.localify.data.local.ArtistSummaryRow
+import com.amiya.localify.data.local.LikeEscape
 import com.amiya.localify.data.local.LocalifyDatabase
 import com.amiya.localify.data.local.SongEntity
 import com.amiya.localify.domain.model.AlbumSummary
@@ -66,7 +67,7 @@ class SongRepositoryImpl(
 
     override fun getFavorites(): Flow<List<Song>> = songDao.getFavorites().map { list -> list.map { it.toDomain() } }
 
-    override fun search(query: String): Flow<List<Song>> = songDao.search(query).map { list -> list.map { it.toDomain() } }
+    override fun search(query: String): Flow<List<Song>> = songDao.search(LikeEscape.escapeLike(query)).map { list -> list.map { it.toDomain() } }
 
     override fun getRecentlyPlayed(limit: Int): Flow<List<Song>> = songDao.getRecentlyPlayed(limit).map { list -> list.map { it.toDomain() } }
 
@@ -80,13 +81,13 @@ class SongRepositoryImpl(
         songDao.getArtistSummaries().map { rows -> rows.map { it.toDomain() } }
 
     override fun searchArtistSummaries(query: String): Flow<List<ArtistSummary>> =
-        songDao.searchArtistSummaries(query).map { rows -> rows.map { it.toDomain() } }
+        songDao.searchArtistSummaries(LikeEscape.escapeLike(query)).map { rows -> rows.map { it.toDomain() } }
 
     override fun getAlbumSummaries(): Flow<List<AlbumSummary>> =
         songDao.getAlbumSummaries().map { rows -> rows.map { it.toDomain() } }
 
     override fun searchAlbumSummaries(query: String): Flow<List<AlbumSummary>> =
-        songDao.searchAlbumSummaries(query).map { rows -> rows.map { it.toDomain() } }
+        songDao.searchAlbumSummaries(LikeEscape.escapeLike(query)).map { rows -> rows.map { it.toDomain() } }
 
     private fun ArtistSummaryRow.toDomain(): ArtistSummary =
         ArtistSummary(name = name, songCount = songCount, albumCount = albumCount, artworkUri = artworkUri)

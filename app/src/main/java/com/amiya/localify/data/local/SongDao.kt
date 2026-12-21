@@ -34,8 +34,8 @@ interface SongDao {
     fun getFavorites(): Flow<List<SongEntity>>
 
     @Query(
-        "SELECT * FROM songs WHERE isMissing = 0 AND (title LIKE '%' || :query || '%' " +
-            "OR artist LIKE '%' || :query || '%' OR album LIKE '%' || :query || '%') " +
+        "SELECT * FROM songs WHERE isMissing = 0 AND (title LIKE '%' || :query || '%' ESCAPE '\\' " +
+            "OR artist LIKE '%' || :query || '%' ESCAPE '\\' OR album LIKE '%' || :query || '%' ESCAPE '\\') " +
             "ORDER BY dateAdded DESC"
     )
     fun search(query: String): Flow<List<SongEntity>>
@@ -83,7 +83,7 @@ interface SongDao {
             "FROM songs " +
             "WHERE isMissing = 0 AND artist != '' " +
             "AND LOWER(artist) NOT IN ('unknown artist', '<unknown>', 'unknown') " +
-            "AND artist LIKE '%' || :query || '%' " +
+            "AND artist LIKE '%' || :query || '%' ESCAPE '\\' " +
             "GROUP BY artist " +
             "ORDER BY artist COLLATE NOCASE"
     )
@@ -106,7 +106,7 @@ interface SongDao {
             "FROM songs " +
             "WHERE isMissing = 0 AND album IS NOT NULL AND album != '' " +
             "AND LOWER(album) NOT IN ('unknown album', '<unknown>', 'unknown') " +
-            "AND album LIKE '%' || :query || '%' " +
+            "AND album LIKE '%' || :query || '%' ESCAPE '\\' " +
             "GROUP BY album " +
             "ORDER BY album COLLATE NOCASE"
     )

@@ -54,7 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -340,7 +340,7 @@ private fun PlaybackActionBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = pluralStringResource(R.plurals.song_count, songCount, songCount),
+            text = englishPluralStringResource(R.plurals.song_count, songCount, songCount),
             color = LocalifyColors.TextSecondary,
             fontSize = 13.sp,
             modifier = Modifier.weight(1f)

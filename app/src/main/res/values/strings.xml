@@ -138,6 +138,9 @@
     <!-- Player / queue -->
     <string name="nothing_playing">Nothing playing</string>
     <string name="playback_failed">Playback failed: %1$s</string>
+    <string name="playback_err_no_access">Localify can\'t read this file. Allow access to music and audio in app settings.</string>
+    <string name="playback_err_file_missing">This file was moved or deleted. Rescan your library.</string>
+    <string name="playback_err_unsupported">This audio format isn\'t supported on this device.</string>
     <string name="queue">Queue</string>
     <string name="queue_empty">Queue is empty</string>
     <string name="queue_empty_hint">Add songs to build your queue</string>

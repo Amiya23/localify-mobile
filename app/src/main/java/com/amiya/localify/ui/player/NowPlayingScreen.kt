@@ -61,7 +61,7 @@ import coil.compose.AsyncImage
 import com.amiya.localify.core.designsystem.LocalifyColors
 import com.amiya.localify.player.PlaybackState
 import com.amiya.localify.player.PlayerViewModel
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.amiya.localify.R
 
@@ -238,7 +238,7 @@ private fun SleepTimerDialog(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 listOf(15, 30, 45, 60).forEach { minutes ->
                     TextButton(onClick = { onPickMinutes(minutes) }) {
-                        Text(pluralStringResource(R.plurals.sleep_timer_minutes, minutes, minutes))
+                        Text(englishPluralStringResource(R.plurals.sleep_timer_minutes, minutes, minutes))
                     }
                 }
                 TextButton(onClick = onPauseAtEndOfTrack) {

@@ -7,20 +7,21 @@ Offline music player for Android. Your audio stays on the device: the app has no
 
 - **Library** — folder import through the Storage Access Framework, device-wide
   MediaStore scan, sort by recent/title/artist, search with results grouped into
-  songs, artists, albums and playlists, plus recent searches.
+  songs, artists, albums and playlists, plus recent searches. Browse by artist and by
+  album.
 - **Playback** — background playback in a foreground service, media notification with
-  lock-screen controls, Bluetooth/headset control, queue with reorder/remove,
+  lock-screen controls, Bluetooth/headset control, queue with drag-to-reorder/remove,
   shuffle/repeat, sleep timer, resume-where-you-left-off after a restart.
-- **Playlists** — create, rename, delete, add songs, move up/down, per-folder
-  auto-playlists that survive rescans.
+- **Playlists** — create, rename, delete, add songs one at a time or in bulk, move up/down,
+  export, per-folder auto-playlists that survive rescans.
 - **Favorites** and **recently played**.
 
 ## What is not implemented
 
 The product documents in this repository (`PRD.md`, `DESIGN.md`) describe a wider product
 than the code. Notably absent: Spotify playlist import and its match/review flow, a
-settings screen, an artists/albums browse screen, drag-to-reorder,
-and UI motion. Treat the docs as product direction, not as a description of the build.
+settings screen, drag-to-reorder inside playlists (the queue has it), and UI motion.
+Treat the docs as product direction, not as a description of the build.
 
 ## Build
 
@@ -50,7 +51,7 @@ but emits an unsigned APK and logs a warning — it is not shippable.
 ## Test
 
 ```
-./gradlew :app:testDebugUnitTest        # 195 pure-logic tests
+./gradlew :app:testDebugUnitTest        # 203 pure-logic tests
 ./gradlew :app:lintDebug                # must stay at 0 errors
 ./gradlew :app:connectedAndroidTest     # 14 instrumented tests (Room DAO), needs a device
 ```

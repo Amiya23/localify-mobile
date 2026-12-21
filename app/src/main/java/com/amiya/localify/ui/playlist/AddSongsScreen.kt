@@ -43,7 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.amiya.localify.core.designsystem.LocalifyColors
 import com.amiya.localify.domain.model.Song
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.amiya.localify.R
 
@@ -143,7 +143,7 @@ fun AddSongsScreen(
                     Text(stringResource(if (allSelected) R.string.deselect_all else R.string.select_all), color = if (selectableCount > 0) LocalifyColors.TextSecondary else LocalifyColors.TextMuted, fontSize = 13.sp)
                 }
                 if (selected.isNotEmpty()) {
-                    Text(pluralStringResource(R.plurals.selected_count, selected.size, selected.size), color = LocalifyColors.TextSecondary, fontSize = 12.sp)
+                    Text(englishPluralStringResource(R.plurals.selected_count, selected.size, selected.size), color = LocalifyColors.TextSecondary, fontSize = 12.sp)
                 }
             }
             LazyColumn(

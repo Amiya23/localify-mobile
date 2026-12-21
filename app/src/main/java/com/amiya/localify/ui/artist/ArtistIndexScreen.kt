@@ -26,7 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.pluralStringResource
+import com.amiya.localify.ui.components.englishPluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -107,8 +107,8 @@ private fun ArtistRow(artist: ArtistSummary, onClick: () -> Unit) {
             Text(
                 text = stringResource(
                     R.string.artist_summary,
-                    pluralStringResource(R.plurals.song_count, artist.songCount, artist.songCount),
-                    pluralStringResource(R.plurals.album_count, artist.albumCount, artist.albumCount)
+                    englishPluralStringResource(R.plurals.song_count, artist.songCount, artist.songCount),
+                    englishPluralStringResource(R.plurals.album_count, artist.albumCount, artist.albumCount)
                 ),
                 color = LocalifyColors.TextSecondary,
                 fontSize = 12.sp,

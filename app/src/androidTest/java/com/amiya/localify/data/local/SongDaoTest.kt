@@ -93,7 +93,9 @@ class SongDaoTest {
             localUri = "c://p", artworkUri = null, mimeType = null, sourceType = "local", sourceReference = null,
             dateAdded = java.time.Instant.now(), lastPlayed = null, playCount = 0, isFavorite = false
         ))
-        val now = java.time.Instant.now()
+        // Instants are stored as epoch millis. Newer Android clocks report microseconds, so an
+        // untruncated Instant.now() can never round-trip equal.
+        val now = java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MILLIS)
         db.songDao().recordPlay(id, now)
         val loaded = db.songDao().getByIdSync(id)
         assertThat(loaded?.playCount).isEqualTo(1)
